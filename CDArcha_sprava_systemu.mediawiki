@@ -1,0 +1,82 @@
+==Obecne==
+
+* Inštalované aplikácie:
+** '''Centos 7''' x86_64 (firewalld vypnutý, selinux enabled, politika targeted, mode permissive)
+** Užívateľ pre spúšťanie aplikácií '''cdarcha''' s domovským adresárom '''/home/cdarcha'''
+** '''Node.js 9.6.1''' - pre beh API, webovej časti i postprocessing scriptov
+** '''NVM 0.33.8''' - pre správu verzií Node.js a npm
+** '''PM2 3.0.0''' - Process manager Node.js aplikácií
+** '''MongoDB 3.6.2''' - databázový engine pre API i web
+
+==Analýza behu aplikácií==
+
+* Pripojiť sa na SSH 195.113.155.152 port 22
+* Prihlásiť sa ako užívateľ cdarcha
+
+ su - cdarcha
+
+* Skontrolovať beh API a webovej časti. O beh node.js aplikácií sa stará process manager PM2
+
+ pm2 status
+
+[[https://github.com/moravianlibrary/CDArcha-server/blob/master/doc/cdarcha_pm2.png]]
+
+Prípadne:
+
+ pm2 monit
+ pm2 info cdarcha_web
+ pm2 info cdarcha_server
+
+* V prípade, že aplikácie cdarcha_server a cdarcha_web nebežia, spustit /home/cdarcha/cdarcha_deploy.sh
+* V prípade, že sme neodhalili problémy s aplikáciami nahliadnuť do logu štandardného a chybového výstupu:
+
+ cd /home/cdarcha/log
+ tail -100 cdarcha-server-err-0.log
+ tail -100 cdarcha-server-out-0.log
+ tail -100 cdarcha-web-err-1.log
+ tail -100 cdarcha-web-out-1.log
+
+* Kontrola behu webserveru Nginx, používaného ako reverzná proxy
+
+ systemctl status nginx.service
+
+* Kontrola behu databázy MongoDB
+
+ systemctl status mongod.service
+
+* Prípadne sa pripojiť na terminál mongodb a pokúsiť vypísať pár záznamov
+
+ mongo
+ use cdarcha_db
+ db.media.find({}).pretty()
+
+* Skontrolovať zaplnenosť súborového storage
+
+ df -h
+ Extrakt výstupu:
+ /dev/mapper/centos-root   40G  2.8G   38G   7% /
+ netapp:/cdarcha          190G   18G  173G  10% /mnt/cdarcha
+
+* Oddiel / sa využíva pre databázu mongo a pre dočasné ukladanie súborov počas behu API aplikácie cdarcha (proces cdarcha_server)
+* Možná príčina preplnenia oddielu /
+** /home/cdarcha/mongodb-data - dátové súbory databázy. Odmazanie nie je možné. Potrebné ďalej hľadať príčinu vo vnútry mongodb a prečistiť.
+** /home/cdarcha/cdarcha/tmp/iso - dočasné úložisko pre archivované ISO. Je možné odmazať súbory staršie ako 1 deň.
+** /home/cdarcha/cdarcha/tmp/scan - dočasné úložisko pre skenované obrázky. Je možné odmazať súbory staršie ako 1 deň.
+
+<br/>
+* Na servery sa používa klientská aplikácia pre komunikáciu s Abbyy Recognition server (JAVA). Ak je hlásený problém s generovaním TXT a ALTO súborov, vykonáme test:
+
+ cd /home/cdarcha/abby
+ rm ./output/test.txt
+ ./run.sh ./input/test.tif ./output/test.txt
+ ls ./output/test.txt
+
+* Počas behu scriptu sa budú vypisovať INFO hlášky, to je vporiadku. Beh sa nesmie ukončiť chybou. Požadovaný výstup je súbor test.txt, ktorý bude obsahovať čitateľný anglický text.
+
+* Skontrolovať tieto adresy v browsery:
+** [https://195.113.155.152/cdarcha/login https://195.113.155.152/cdarcha/login] - zobrazí sa login stránka
+** [https://195.113.155.152/api/runtime/alive https://195.113.155.152/api/runtime/alive] - zobrazí sa text ALIVE
+
+* Architektúra serverovej časti projektu CDArcha
+
+[[https://github.com/moravianlibrary/CDArcha-server/blob/master/doc/cdarcha_architektura.png]]
