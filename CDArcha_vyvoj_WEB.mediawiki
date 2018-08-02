@@ -1,0 +1,46 @@
+==Vývoj webovej aplikácie CDArcha==
+
+* Klonovať repozitár [[https://github.com/moravianlibrary/CDArcha-server https://github.com/moravianlibrary/CDArcha-server]]
+* Použitý framework Node Express
+* Adresárová štruktúra webovej aplikácie
+
+<pre>
+. CDArcha-server
+|-- config        (konfigurácie modulov)
+|-- controllers   (kontroléry)
+|-- models        (mongoose dátové modely)
+|-- node_modules
+|-- public        (súbory zasielané do browseru)
+|   |-- assets
+|   |   `-- bootstrap-table
+|   |-- css       (obsahuje šablény scss, ktoré sa prekladajú na css)
+|   |   |-- lib
+|   |   |   `-- font-awesome
+|   |   `-- themes
+|   |-- js        (javascripty pre obsluhu webových stránok na strane klienta)
+|   |   `-- lib
+|   `-- webfonts
+|-- test
+|-- uploads
+|-- views         (PUG šablóny)
+|   |-- account   (login stránky)
+|   |-- api       (šablóny pre API, používané napr. pre prihlasovanie pomocou passport)
+|   |-- archive   (stránka archívov)
+|   |-- biblio    (stránka bibliografických záznamov)
+|   `-- partials  (časti HTML stránok ako hlavička, pätička)
+|-- .env          (nastavenie prostredia)
+|-- app.js        (hlavný script aplikácie)
+`-- package.json  (zoznam NPM balíkov)
+</pre>
+
+* Ak adresár node_modules neobsahuje žiadne moduly, je potrebné doinštalovať príkazom '''npm -i'''
+* Aplikácia má zakomponované rôzne moduly a middleware pre prácu so súbory a transformácie.
+
+Postup vývoja:
+
+* V súbre .env sú definované nastavenia ako napr. port a pripojenie k mongodb
+* Spustíme aplikáciu pomocou príkazu '''nodemon app.js'''
+* Aplikácia je dostupná na porte 8080
+* Zmeny v scriptoch môžeme vykonávať pri behu aplikácie. Pri zmene súborov sa zmeny prejavia do 5sec po uložení súboru.
+* Pri zmene frontend scriptov v adresáry public je potrebné opakovane načítať stránku.
+* Zmeny v scss šabléne sa taktiež automaticky prejavia po pár sekundách od uloženia.
