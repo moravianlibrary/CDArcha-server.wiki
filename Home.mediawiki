@@ -13,3 +13,7 @@ Spolupracuje s:
 * [[CDArcha_vyvoj_API|Vývoj API]]
 * [[CDArcha_vyvoj_WEB|Vývoj webového rozhrania]]
 * [[CDArcha_server|Archivačný klient CDArcha - serverová časť]]
+
+===Administrace===
+
+* [[CDArcha_administrace_npm_update|Aktualizace npm balíků a security audit]]
