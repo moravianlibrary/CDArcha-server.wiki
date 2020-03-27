@@ -137,29 +137,106 @@ Po získání kontrolního součtu archivovaného média klient rozhoduje, jestl
 
 Slouží pro získání dat archivovaného média. Odpovědí jsou metadata a URL archivovaného média a XML souborům bibliografického záznamu. Příklad volání:
 
- https://195.113.155.152/api/media/?multi=[{"nbn":"cnb002176734"}]
+ https://cdarcha.mzk.cz/api/media/?multi=[{"isbn":"8594046749310"},{"uuid":"8013df90-01e7-11e9-8e4a-f36e4448755f"}]
 
-Odpovědí API je kontejner:
+kde parametr multi (pole) může obsahovat více položek z čeho každá položka pole je objekt s vlastnosti isbn, ean, nbn, ismn, oclc, uuid, nebo sysno a sigla. Jednu z vlastností, nebo všechny. Nejvyšší prioritu má vlastnost uuid a pokud se v dotazu vyskytuje bude upřednostněna. Nižší prioritu má dvojice parametrů sigla+sysno a nejnižší prioritu mají ostatní identifikátory. Alternativní zápis je vyhledání pouze jediné položky:
+
+ https://cdarcha.mzk.cz/api/media/?uuid=8013df90-01e7-11e9-8e4a-f36e4448755f
+
+Odpovědí API je kontejner obsahujíci položky ve stejném pořadí ve kterém bylo na ně dotazováno:
 
 <pre>
 [
  {
-  "_id": "5a7d7240edd07d18fb0a577f",
-  "oclc": "(OCoLC)724299817",
-  "nbn": "cnb002176734",
-  "title": "Juniorstav ... : ... odborná konference doktorského studia = ... professional konference of postgraduate students : sborník anotací : Vysoké učení technické v Brně, Fakulta stavební ...",
-  "authors": "",
-  "year": "[1999?]-",
-  "dtLastUpdate": "2018-02-09T10:04:48.179Z",
-  "dtCreated": "2018-02-09T10:04:48.179Z",
-  "mediaFileId": "5a7d732aedd07d18fb0a5780",
-  "bibinfo": {
-   "nbn": "cnb002176734"
-  },
-  "mediaFileUrl": "https://195.113.155.152/storage/iso/5a7d732aedd07d18fb0a5780.iso",
-  "marcxmlFileUrl": "https://195.113.155.152/storage/marcxml/5a7d7240edd07d18fb0a577f.xml",
-  "modsFileUrl": "https://195.113.155.152/storage/mods/5a7d7240edd07d18fb0a577f.xml",
-  "metaFileUrl": "https://195.113.155.152/storage/meta/5a7d7240edd07d18fb0a577f.xml"
+  "uuid": "32160540-2b0b-11ea-85c0-b700edea9fb8",
+  "status": 0,
+  "statusHuman": "Rozpracované na klientovi",
+  "dtCreated": "2019-12-30T13:49:27.316Z",
+  "dtLastUpdate": "2019-12-30T13:49:27.316Z",
+  "creatorSigla": "BOA001",
+  "ean13": "8594046749310",
+  "title": "1984",
+  "authors": "George Orwell,  Eva Šimečková,  Pavel Novotný",
+  "files": [
+   {
+    "fileType": "bagit",
+    "fileName": "bagit.txt"
+   },
+   {
+    "fileType": "manifest-md5",
+    "fileName": "manifest-md5.txt"
+   },
+   {
+    "fileType": "droid",
+    "fileName": "data/droid_32160540-2b0b-11ea-85c0-b700edea9fb8.xml"
+   },
+   {
+    "fileType": "info",
+    "fileName": "data/info_32160540-2b0b-11ea-85c0-b700edea9fb8.xml"
+   },
+   {
+    "fileType": "main-mets",
+    "fileName": "data/main_mets_32160540-2b0b-11ea-85c0-b700edea9fb8.xml"
+   },
+   {
+    "fileName": "data/dmdsec/dmd_mods_32160540-2b0b-11ea-85c0-b700edea9fb8.xml",
+    "fileType": "dmdsec-archive-mods"
+   }
+  ],
+  "media": [
+   {
+    "mediaNo": "1",
+    "fileName": "data/isoimage/32160540-2b0b-11ea-85c0-b700edea9fb8_0001.iso",
+    "fileType": "iso",
+    "fileSize": 12582912,
+    "repeatedUpload": 1,
+    "mediaFiles": [
+     {
+      "fileName": "data/amdsec/amd_mets_isoimg_32160540-2b0b-11ea-85c0-b700edea9fb8_0001.xml",
+      "fileType": "amdsec-media-meta"
+     },
+     {
+      "fileName": "data/mastercopyscan/mcs_32160540-2b0b-11ea-85c0-b700edea9fb8_0001.jp2",
+      "fileType": "cover"
+     },
+     {
+      "fileName": "data/mastercopyscan/mcs_32160540-2b0b-11ea-85c0-b700edea9fb8_0002.jp2",
+      "fileType": "toc"
+     },
+     {
+      "fileName": "data/mastercopyscan/mcs_32160540-2b0b-11ea-85c0-b700edea9fb8_0002.txt",
+      "fileType": "toc-ocr-txt"
+     },
+     {
+      "fileName": "data/mastercopyscan/mcs_32160540-2b0b-11ea-85c0-b700edea9fb8_0002.xml",
+      "fileType": "toc-ocr-alto"
+     },
+     {
+      "fileName": "data/amdsec/amd_mets_32160540-2b0b-11ea-85c0-b700edea9fb8_0001.xml",
+      "fileType": "amdsec-scan-meta-cover"
+     },
+     {
+      "fileName": "data/amdsec/amd_mets_32160540-2b0b-11ea-85c0-b700edea9fb8_0002.xml",
+      "fileType": "amdsec-scan-meta-toc"
+     }
+    ]
+   },
+   {
+    "mediaNo": "2",
+    "fileName": "data/isoimage/5e739ac99ac36f492c458241.iso",
+    "fileType": "iso",
+    "fileSize": 12582912,
+    "repeatedUpload": 1,
+    "mediaFiles": [
+     {
+      "fileName": "data/amdsec/amd_mets_isoimg_5e739ac99ac36f492c458241.xml",
+      "fileType": "amdsec-media-meta"
+     }
+    ]
+   }
+  ],
+  "coverMasterCopy": "data/mastercopyscan/mcs_32160540-2b0b-11ea-85c0-b700edea9fb8_0001.jp2",
+  "coverUserCopy": "data/usercopyscan/mcs_32160540-2b0b-11ea-85c0-b700edea9fb8_0001.jp2"
  }
 ]
 </pre>
@@ -167,15 +244,13 @@ Odpovědí API je kontejner:
 Je možné dotazovat se na víc záznamů současně vytvořením druhého objektu v poli multi. Dotazovat je možné podle identifikátorů média:* ean13 (co je ISBN, ISSN, nebo EAN kód),
 * nbn – číslo národní bibliografie,
 * a dále oclc, ismn, nebo uuid.
-* Pro periodika je nutné připojit identifikaci čísla rok/rořník/číslo part_year, part_volume, part_no. Pro vícesvazkové monografie je potřebné doplnit identifikací části part_name.
 
 
-
-Další pďíklady dotazu:
+Další příklady dotazu:
 
 '''Známe ČNB i OCLC zároveň. Nalezneme záznam, který obsahuje jeden z identifikátorů, nebo i obě současně. Vrácen je vždy jeden zázdnam.'''
-https://195.113.155.152/api/media/?multi=[{"nbn":"cnb002176734","oclc":"(OCoLC)724299817"}]
+https://cdarcha.mzk.cz/api/media/?multi=[{"nbn":"cnb002176734","oclc":"(OCoLC)724299817"}]
 
  '''Příklad dotazu na víc médií v jednom dotazu:'''
  
- https://195.113.155.152/api/media/?multi=[{"nbn":"cnb002176734"],["oclc":"(OCoLC)724299817"}]
+ https://cdarcha.mzk.cz/api/media/?multi=[{"nbn":"cnb002176734"],["oclc":"(OCoLC)724299817"}]
