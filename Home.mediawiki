@@ -1,3 +1,5 @@
+Software vznikol v rámci Inštitucionálnej podpory na dlhodobý koncepčný rozvoj výzkumnej organizácie - Moravská zemská knihovna v Brně v roku 2020.
+
 Projekt CDArcha - archivácia médií (CD, DVD, diskety) v prostredí knižníc. Skladá sa z:
 * Serverovej časti
 ** API - využíva práve klientská aplikácia pre zasielanie obrazu média a skenov
