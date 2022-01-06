@@ -1,0 +1,72 @@
+* Vytvořit uživatele <code>cdarcha</code> pod kterým aplikace poběží.
+
+* Nainstalovat manažera <code>nvm</code> verzí <code>Node.js</code> pod uživatelem <code>cdarcha</code>
+
+ [cdarcha@cdarcha ~]$ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.38.0/install.sh | bash
+ [cdarcha@cdarcha ~]$ source ~/.bash_profile
+ [cdarcha@cdarcha ~]$ nvm install v14.17.1
+ [cdarcha@cdarcha ~]$ nvm use v14.17.1
+ [cdarcha@cdarcha ~]$ nvm alias default v14.17.1
+
+* Vypnout selinux:
+
+ [root@cdarcha ~]# nano /etc/selinux/config
+ Přepsat <code>SELINUX=enforcing</code> na code>SELINUX=disabled</code>
+ [root@cdarcha ~]# reboot
+
+* Nainstalovat a nakonfigurovat <code>MongoDB</code> pod uživatelem <code>root</code>
+
+ [root@cdarcha ~]# nano /etc/yum.repos.d/mongodb-org.repo
+
+Do definice repozitáře vložit:
+
+ [mongodb-org]
+ name=MongoDB Repository
+ baseurl=https://repo.mongodb.org/yum/redhat/$releasever/mongodb-org/4.4/x86_64/
+ gpgcheck=1
+ enabled=1
+ gpgkey=https://www.mongodb.org/static/pgp/server-4.4.asc
+
+Nainstalovat:
+
+ [root@cdarcha ~]# dnf install mongodb-org mongodb-org-server mongodb-org-tools
+
+Nakonfigurovat:
+
+ [root@cdarcha ~]# mkdir /home/mongodb-data; chown mongod:mongod /home/mongodb-data; chmod 755 /home/mongodb-data
+ [root@cdarcha ~]# nano /etc/mongod.conf
+
+Přepsat sekci <code>storage</code>:
+
+<pre>
+storage:
+  dbPath: /home/mongodb-data
+  journal:
+    enabled: true
+  engine: 'wiredTiger'
+</pre>
+
+ [root@cdarcha ~]# systemctl restart mongod
+
+* Vytvoření provozních adresářů:
+* Adresář pro uskladnění archivů - bude finálním úložištěm pro archivovaná média. Ideálně do adresáře pripojit dostatečně objemný prostor z externího úložiště pomocí fstab (nebude v tomto návodu popisováno). Úložiště nemusí být optimalizované pro operace zápisu, postačí RAID5, RAID6 přes NFS apod.
+
+ [root@cdarcha ~]# mkdir /mnt/cdarcha; chown cdarcha:cdarcha /mnt/cdarcha; chmod 755 /mnt/cdarcha
+ [root@cdarcha ~]# mkdir /mnt/cdarcha/share; chown cdarcha:cdarcha /mnt/cdarcha/share; chmod 755 /mnt/cdarcha/share
+
+* Adresář pro scripty cdarcha. Vytvářený z uživatelského účtu <code>cdarcha</code>
+
+ [root@cdarcha ~]$ su - cdarcha
+ [cdarcha@cdarcha ~]$ mkdir ~/cdarcha; mkdir ~/log; mkdir ~/run; mkdir ~/cdarcha; cd ~/cdarcha
+
+* Instalace scriptů <code>CDArcha</code>
+
+ [cdarcha@cdarcha ~]$ cd ~/cdarcha; git clone https://github.com/moravianlibrary/CDArcha-server.git .
+ [cdarcha@cdarcha ~]$ npm i
+ [cdarcha@cdarcha ~]$ npm i typescript
+ [cdarcha@cdarcha ~]$ npm i pm2 tsc -g
+ [cdarcha@cdarcha ~]$ chmod u+x ./bin/* ./bin/droid-6.4/droid.sh
+
+* Skompilovat scripty a spustit. Pro udržování běhu Node.js aplikace CDArcha se používá proces manager <code>pm2</code>
+
+ [cdarcha@cdarcha ~]$ ./bin/compile.sh
