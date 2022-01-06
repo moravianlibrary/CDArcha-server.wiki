@@ -19,3 +19,4 @@ Spolupracuje s:
 ===Administrace===
 
 * [[CDArcha_administrace_npm_update|Aktualizace npm balíků a security audit]]
+* [[CDArcha_single_server_instalace|Single server instalace]]
